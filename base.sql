@@ -1,0 +1,28 @@
+CREATE DATABASE IF NOT EXISTS tp_php_mysql
+    CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE tp_php_mysql;
+
+CREATE TABLE IF NOT EXISTS etudiants (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    filiere VARCHAR(80) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS messages (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    pseudo VARCHAR(30) NOT NULL,
+    contenu VARCHAR(500) NOT NULL,
+    date_envoi TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS utilisateurs (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    identifiant VARCHAR(50) NOT NULL UNIQUE,
+    nom VARCHAR(100) NOT NULL,
+    mot_de_passe VARCHAR(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO utilisateurs (identifiant, nom, mot_de_passe)
+SELECT 'etudiant', 'Étudiant ENSA', '$2y$10$fcA3i5InCuLNXA0Uuq1SbetHergizlssW0Z5YD0tG9yj20bwMARt.'
+WHERE NOT EXISTS (SELECT 1 FROM utilisateurs WHERE identifiant = 'etudiant');
